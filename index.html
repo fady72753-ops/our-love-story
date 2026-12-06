@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160d20">
+  <title>Our Love Story ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#100a17; --panel:#1b1224; --panel2:#24162d; --pink:#f18ab5;
+      --rose:#c85d91; --gold:#e8c58b; --text:#fff4f8; --muted:#c8b7c7;
+      --line:rgba(255,255,255,.11); --shadow:0 20px 60px rgba(0,0,0,.32);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 15% 5%,#3a1b39 0,transparent 34%),radial-gradient(ellipse at 90% 35%,#24152f 0,transparent 32%),var(--bg);color:var(--text);font-family:'Cairo',sans-serif;overflow-x:hidden}
+    button,input{font:inherit}
+    a{color:inherit;text-decoration:none}
+    .hidden{display:none!important}
+    .glow{position:fixed;inset:auto auto -180px -140px;width:380px;height:380px;border-radius:50%;background:#9c376d;filter:blur(120px);opacity:.22;pointer-events:none;z-index:-1}
+    .login{min-height:100svh;display:grid;place-items:center;padding:24px}
+    .login-card{width:min(100%,440px);padding:34px 28px;text-align:center;background:linear-gradient(145deg,rgba(42,25,49,.95),rgba(24,15,32,.96));border:1px solid rgba(241,138,181,.24);border-radius:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .login-card:before{content:"";position:absolute;inset:-100px auto auto -70px;width:200px;height:200px;border-radius:50%;background:#e76fa6;filter:blur(90px);opacity:.18}
+    .heart-logo{font-size:48px;filter:drop-shadow(0 0 18px #e96b9e);animation:beat 1.8s infinite}
+    @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+    .serif{font-family:'Playfair Display',serif;direction:ltr}
+    .login h1{font-size:clamp(29px,7vw,42px);margin:10px 0 4px}
+    .sub{color:var(--muted);font-size:14px}
+    .date-fields{display:flex;gap:9px;direction:ltr;margin:24px 0 15px}
+    .date-fields input{min-width:0;width:33.33%;text-align:center;background:#100b17;color:white;border:1px solid var(--line);border-radius:13px;padding:14px 5px;outline:none;font-size:20px}
+    .date-fields input:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(241,138,181,.12)}
+    .primary{border:0;background:linear-gradient(110deg,#d85e98,#f19aba);color:#250e1c;font-weight:800;padding:13px 24px;border-radius:14px;cursor:pointer;box-shadow:0 8px 24px rgba(216,94,152,.22);transition:.2s}
+    .primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
+    .error{color:#ff9cba;min-height:25px;font-size:13px;margin-top:8px}
+    .tiny{font-size:11px;color:#a995aa;margin-top:15px}
+    header{position:sticky;top:0;z-index:20;background:rgba(16,10,23,.82);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1120px;margin:auto;padding:12px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand{font-family:'Playfair Display',serif;direction:ltr;font-size:19px;color:var(--pink);white-space:nowrap}
+    .navlinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+    .navlinks a:hover{color:var(--pink)}
+    .music-btn{border:1px solid rgba(241,138,181,.4);background:#281729;color:#ffd8e7;padding:8px 12px;border-radius:30px;cursor:pointer;font-size:12px;white-space:nowrap}
+    main{max-width:1120px;margin:auto;padding:0 22px 60px}
+    .hero{min-height:600px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;padding:65px 0 45px}
+    .eyebrow{color:var(--gold);letter-spacing:2px;font-size:12px}
+    .hero h2{font-size:clamp(38px,6vw,66px);line-height:1.2;margin:12px 0 18px}
+    .hero h2 span{color:var(--pink);font-family:'Playfair Display',serif;direction:ltr;display:inline-block}
+    .hero p{color:var(--muted);line-height:2;font-size:15px;max-width:560px}
+    .hero-photo-wrap{position:relative;max-width:440px;margin:auto}
+    .hero-photo{width:100%;aspect-ratio:4/4.5;object-fit:cover;border-radius:48% 48% 25px 25px;border:1px solid rgba(241,138,181,.4);box-shadow:var(--shadow);filter:saturate(.86)}
+    .photo-ring{position:absolute;inset:15px -15px -15px 15px;border:1px solid rgba(232,197,139,.5);border-radius:48% 48% 25px 25px;z-index:-1}
+    .photo-note{position:absolute;bottom:20px;left:-20px;background:#25172d;border:1px solid var(--line);border-radius:16px;padding:12px 17px;box-shadow:var(--shadow);color:#ffd9e7;font-size:13px}
+    section{padding:52px 0;scroll-margin-top:80px}
+    .section-head{text-align:center;margin-bottom:28px}
+    .section-head .eyebrow{font-size:11px}
+    .section-head h2{font-size:clamp(26px,4vw,38px);margin:5px 0}
+    .section-head p{color:var(--muted);font-size:13px;margin:0}
+    .counter-box{background:linear-gradient(135deg,rgba(63,34,58,.82),rgba(30,19,39,.9));border:1px solid rgba(241,138,181,.2);border-radius:25px;padding:30px 20px;box-shadow:var(--shadow)}
+    .counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;direction:ltr}
+    .counter-item{text-align:center;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:17px;padding:20px 8px}
+    .counter-item strong{display:block;font-size:clamp(25px,5vw,42px);color:var(--gold);font-family:'Playfair Display',serif}
+    .counter-item span{font-size:12px;color:var(--muted)}
+    .counter-caption{text-align:center;color:#f5c6d9;margin:20px 0 0;font-size:14px}
+    .timeline{max-width:780px;margin:auto;position:relative}
+    .timeline:before{content:"";position:absolute;right:15px;top:5px;bottom:5px;width:2px;background:linear-gradient(var(--pink),rgba(241,138,181,.05))}
+    .memory{position:relative;margin:0 0 18px;padding:19px 48px 19px 20px;background:linear-gradient(120deg,rgba(39,25,47,.95),rgba(25,17,33,.94));border:1px solid var(--line);border-radius:18px}
+    .memory:before{content:"♥";position:absolute;right:5px;top:20px;color:var(--pink);font-size:18px}
+    .memory-date{color:var(--gold);font-size:12px;direction:ltr;text-align:right}
+    .memory h3{font-size:17px;margin:4px 0;color:#ffe2ed}
+    .memory p{font-size:13px;color:var(--muted);line-height:1.9;margin:0}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .gallery figure{margin:0;position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#21152a}
+    .gallery img{display:block;width:100%;aspect-ratio:1/1.08;object-fit:cover;transition:transform .5s}
+    .gallery figure:hover img{transform:scale(1.06)}
+    .gallery figcaption{padding:10px 12px;color:#f4c9da;font-size:12px}
+    .letters{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .letter{background:linear-gradient(145deg,#2b1a31,#1a1122);border:1px solid rgba(241,138,181,.2);border-radius:18px;padding:22px 17px;text-align:center;cursor:pointer;transition:.2s;min-height:150px}
+    .letter:hover{transform:translateY(-4px);border-color:var(--pink)}
+    .letter .icon{font-size:30px}
+    .letter h3{margin:8px 0 4px;font-size:16px}
+    .letter p{font-size:12px;color:var(--muted);margin:0}
+    .birthday{border:1px solid rgba(232,197,139,.3);background:radial-gradient(circle at 50% 0,rgba(232,197,139,.13),transparent 55%),#1c1324;border-radius:26px;padding:35px 20px;text-align:center}
+    .birthday .cake{font-size:42px}
+    .birthday h2{font-size:30px;margin:5px 0;color:var(--gold)}
+    .birthday .date{font-family:'Playfair Display',serif;direction:ltr;font-size:26px;color:#ffdce9}
+    .birthday p{color:var(--muted);font-size:13px}
+    .final-note{padding:55px 25px;text-align:center;border-radius:28px;background:linear-gradient(145deg,#3a1d37,#211329);border:1px solid rgba(241,138,181,.25);box-shadow:var(--shadow)}
+    .final-note .big-heart{font-size:38px}
+    .final-note h2{font-family:'Playfair Display',serif;direction:ltr;color:var(--pink);font-size:clamp(27px,5vw,42px);margin:8px 0}
+    .final-note p{font-size:clamp(18px,3vw,23px);line-height:2;color:#ffedf4;margin:12px auto;max-width:720px}
+    footer{text-align:center;color:#9e8ba0;font-size:11px;padding:25px}
+    .modal{position:fixed;inset:0;background:rgba(5,3,8,.78);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;z-index:50}
+    .modal-card{width:min(100%,500px);background:#24172d;border:1px solid rgba(241,138,181,.3);border-radius:24px;padding:28px;text-align:center;box-shadow:var(--shadow)}
+    .modal-card h3{color:var(--pink);font-size:23px;margin:0 0 12px}
+    .modal-card p{color:#f5e5ed;line-height:2;font-size:15px}
+    .close{margin-top:12px;background:transparent;border:1px solid var(--line);color:white;border-radius:12px;padding:9px 20px;cursor:pointer}
+    .floating-heart{position:fixed;bottom:-30px;z-index:0;color:#f18ab5;opacity:0;pointer-events:none;animation:floatUp 7s linear forwards}
+    @keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.45}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;gap:35px;padding-top:45px;text-align:center}.hero p{margin-inline:auto}.hero-photo-wrap{width:min(78%,340px)}.nav{flex-wrap:wrap}.navlinks{order:3;width:100%;justify-content:center;gap:13px}.counter-grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}.letters{grid-template-columns:1fr 1fr}}
+    @media(max-width:430px){main{padding-inline:16px}.letters{grid-template-columns:1fr}.gallery{gap:9px}.gallery figcaption{font-size:11px}.login-card{padding:28px 20px}}
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+
+  <!-- شاشة الدخول: كلمة المرور الحالية 22/6/2011 -->
+  <div id="loginScreen" class="login">
+    <div class="login-card">
+      <div class="heart-logo">♡</div>
+      <h1 class="serif">Our Love Story</h1>
+      <div class="sub">A little place for our memories ✨</div>
+      <p style="color:#f2c5d8;margin:24px 0 8px">اكتبي تاريخنا السري</p>
+      <div class="date-fields">
+        <input id="day" type="number" inputmode="numeric" placeholder="DD" min="1" max="31" aria-label="اليوم">
+        <input id="month" type="number" inputmode="numeric" placeholder="MM" min="1" max="12" aria-label="الشهر">
+        <input id="year" type="number" inputmode="numeric" placeholder="YYYY" aria-label="السنة">
+      </div>
+      <button class="primary" style="width:100%" onclick="login()">افتحي حكايتنا ❤️</button>
+      <div id="loginError" class="error"></div>
+      <div class="tiny">Made with love, just for you</div>
+    </div>
+  </div>
+
+  <div id="site" class="hidden">
+    <header>
+      <nav class="nav">
+        <a class="brand" href="#home">Our Love Story ♡</a>
+        <div class="navlinks">
+          <a href="#counter">حكايتنا</a><a href="#memories">ذكرياتنا</a><a href="#gallery">صورنا</a><a href="#letters">رسائل</a><a href="#birthday">عيد ميلادك</a>
+        </div>
+        <button class="music-btn" id="musicButton" onclick="toggleMusic()">▶ شغّلي موسيقانا</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div>
+          <div class="eyebrow">A STORY WRITTEN BY TWO HEARTS</div>
+          <h2>إنتِ أجمل حكاية<br><span>in my life.</span></h2>
+          <p id="homeMessage">في حكايات كتير ممكن نعيشها، بس حكايتي المفضلة هي اللي إنتِ فيها. وكل ذكرى بينا ليها مكان خاص في قلبي.</p>
+          <a class="primary" href="#memories" style="display:inline-block;margin-top:12px">نرجع نفتكر؟ ♡</a>
+        </div>
+        <div class="hero-photo-wrap">
+          <img id="mainPhoto" class="hero-photo" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=900&h=1000&fit=crop" alt="Our special memory">
+          <div class="photo-ring"></div>
+          <div class="photo-note">You are my favorite person ✨</div>
+        </div>
+      </section>
+
+      <section id="counter">
+        <div class="section-head"><div class="eyebrow">EVERY SECOND MATTERS</div><h2>بقالنا قد إيه في الحكاية؟</h2><p>من أول يوم اتكلمنا فيه، وكل ثانية ليها معنى ❤️</p></div>
+        <div class="counter-box">
+          <div class="counter-grid">
+            <div class="counter-item"><strong id="days">0</strong><span>Days</span></div>
+            <div class="counter-item"><strong id="hours">00</strong><span>Hours</span></div>
+            <div class="counter-item"><strong id="minutes">00</strong><span>Minutes</span></div>
+            <div class="counter-item"><strong id="seconds">00</strong><span>Seconds</span></div>
+          </div>
+          <div class="counter-caption">من 12 أكتوبر 2026 — أول يوم اتكلمنا فيه</div>
+        </div>
+      </section>
+
+      <section id="memories">
+        <div class="section-head"><div class="eyebrow">OUR LITTLE MOMENTS</div><h2>ذكريات مش هتنسي</h2><p>كل تاريخ هنا وراه حكاية ❤️</p></div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+
+      <section id="gallery">
+        <div class="section-head"><div class="eyebrow">FROZEN MOMENTS</div><h2>ألبوم الذكريات</h2><p>حطي صوركم مكان الصور المؤقتة وقت ما تحبي</p></div>
+        <div class="gallery" id="galleryGrid"></div>
+      </section>
+
+      <section id="letters">
+        <div class="section-head"><div class="eyebrow">WORDS FROM MY HEART</div><h2>رسائل ليكي</h2><p>اختاري ظرف وافتحيه 💌</p></div>
+        <div class="letters" id="lettersGrid"></div>
+      </section>
+
+      <section id="birthday">
+        <div class="birthday">
+          <div class="cake">🎂</div>
+          <div class="eyebrow">THE DAY MY FAVORITE PERSON WAS BORN</div>
+          <h2>كل سنة وإنتِ أجمل حاجة</h2>
+          <div class="date">22 / 6 / 2011</div>
+          <p>يوم ميلادك يوم مميز، لأنه اليوم اللي جه فيه للعالم شخص غالي على قلبي ❤️</p>
+        </div>
+      </section>
+
+      <section id="last">
+        <div class="final-note">
+          <div class="big-heart">❤️</div>
+          <div class="eyebrow">NO MATTER WHAT HAPPENS</div>
+          <h2>Despite Everything</h2>
+          <p>ومهما حصل بينا، هيفضل ليكي في قلبي مكان محدش يقدر ياخده، حتى لو الأيام فرّقتنا.</p>
+          <div style="color:var(--gold);font-family:'Playfair Display',serif;direction:ltr">You will always be a beautiful part of my story.</div>
+        </div>
+      </section>
+    </main>
+    <footer>Made with all my heart ♡ · Our Love Story</footer>
+  </div>
+
+  <div id="letterModal" class="modal hidden" onclick="closeModal(event)">
+    <div class="modal-card">
+      <div style="font-size:34px">💌</div>
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+      <button class="close" onclick="hideModal()">اقفلي الرسالة</button>
+    </div>
+  </div>
+
+  <audio id="backgroundMusic" loop preload="none">
+    <source id="musicSource" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    /* =========================================================
+       التعديلات كلها من هنا:
+       1) كلمة المرور: LOGIN_DAY / LOGIN_MONTH / LOGIN_YEAR
+       2) تاريخ بداية العداد: START_DATE
+       3) الصورة الرئيسية: MAIN_IMAGE
+       4) الأغنية: SONG_URL
+       5) الصور: GALLERY
+       6) الذكريات والرسائل: MEMORIES / LETTERS
+       روابط الصور لازم تكون مباشرة، والأغنية رابط MP3 مباشر.
+       ========================================================= */
+    const CONFIG = {
+      LOGIN_DAY: "22",
+      LOGIN_MONTH: "6",
+      LOGIN_YEAR: "2011",
+      START_DATE: "2026-10-12T00:00:00",
+      MAIN_IMAGE: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=900&h=1000&fit=crop",
+      SONG_URL: "https://www.image2url.com/r2/default/audio/1796592571003-f16cee7c-4d35-4360-9bd6-74f9bc616c19.mp3"
+    };
+
+    const MEMORIES = [
+      { date:"12/10/2026", title:"أول يوم اتكلمنا فيه", text:"من اليوم ده بدأ كلامنا، ومنه بدأت حكايتنا." },
+      { date:"12/10/2026", title:"بداية كلامنا", text:"أول يوم بدأنا نتكلم فيه، وده تاريخ بداية حكايتنا." },
+      { date:"19/11/2026", title:"أول خروجة", text:"أول خروجة كانت مع سلمى في المول." },
+      { date:"6/12/2026", title:"أول حضن", text:"أول حضن ❤️ ذكرى هتفضل مميزة عندي." }
+    ];
+
+    const GALLERY = [
+      { image:"https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=700&h=800&fit=crop", caption:"A beautiful moment ♡" },
+      { image:"https://images.unsplash.com/photo-1591322556941-56aecaa39fbb?auto=format&fit=crop&w=1200&q=85%22", caption:"Our little memories" },
+      { image:"https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=700&h=800&fit=crop", caption:"Always and forever" }
+    ];
+
+    const LETTERS = [
+      { title:"لما تفتحي الرسالة دي", preview:"كلمتين من قلبي ليكي", body:"يمكن مش بعرف أقول كل اللي جوايا كل مرة، بس وجودك في حياتي فارق معايا. كل ذكرى بينا، حتى أبسط لحظة، ليها مكان عندي." },
+      { title:"لو زعلنا من بعض", preview:"افتكري إنك غالية", body:"الخلافات بتحصل، وممكن نزعل أو نبعد شوية، لكن ده مش معناه إن كل حاجة حلوة بينا تختفي. إنتِ ليكي مكانة كبيرة عندي." },
+      { title:"رسالة من غير مناسبة", preview:"علشان إنتِ تستاهلي", body:"مش لازم يكون فيه مناسبة علشان أقولك إنك شخص مميز في حكايتي. أتمنى دايمًا تشوفي نفسك بعين حلوة وتفضلي مبسوطة." }
+    ];
+
+    const SURPRISES = [
+      "في وسط كل الأيام، فيه أيام بتفضل محفورة في القلب… وإنتِ من أجمل تفاصيلها ❤️",
+      "يمكن الكلام ساعات ميعرفش يوصف، بس وجودك ليه معنى كبير عندي.",
+      "كل ذكرى صغيرة بينا تستاهل تتحفظ، لأنها جزء من حكايتنا.",
+      "ابتسمي، فيه حد بيتمنى لكِ كل الخير من قلبه ♡"
+    ];
+
+    function login(){
+      const d=document.getElementById("day").value.trim();
+      const m=document.getElementById("month").value.trim();
+      const y=document.getElementById("year").value.trim();
+      if(d===CONFIG.LOGIN_DAY && m===CONFIG.LOGIN_MONTH && y===CONFIG.LOGIN_YEAR){
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("site").classList.remove("hidden");
+        document.getElementById("mainPhoto").src=CONFIG.MAIN_IMAGE;
+        document.getElementById("musicSource").src=CONFIG.SONG_URL;
+        document.getElementById("backgroundMusic").load();
+        renderMemories(); renderGallery(); renderLetters(); updateCounter();
+        setInterval(updateCounter,1000); setInterval(makeHeart,1800);
+        window.scrollTo(0,0);
+      } else {
+        document.getElementById("loginError").textContent="التاريخ مش صح، جربي تاني ❤️";
+      }
+    }
+    ["day","month","year"].forEach((id,i)=>{
+      document.getElementById(id).addEventListener("keydown",e=>{
+        if(e.key==="Enter") login();
+        if(e.key==="ArrowRight" && i<2) document.getElementById(["month","year"][i]).focus();
+      });
+    });
+
+    function updateCounter(){
+      const start=new Date(CONFIG.START_DATE);
+      const now=new Date();
+      if(Number.isNaN(start.getTime())) return;
+      let diff=Math.max(0,now-start);
+      const days=Math.floor(diff/86400000); diff%=86400000;
+      const hours=Math.floor(diff/3600000); diff%=3600000;
+      const minutes=Math.floor(diff/60000); diff%=60000;
+      const seconds=Math.floor(diff/1000);
+      document.getElementById("days").textContent=days;
+      document.getElementById("hours").textContent=String(hours).padStart(2,"0");
+      document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
+      document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
+    }
+    function renderMemories(){
+      document.getElementById("timeline").innerHTML=MEMORIES.map(m=>`
+        <article class="memory"><div class="memory-date">${m.date}</div><h3>${escapeHTML(m.title)}</h3><p>${escapeHTML(m.text)}</p></article>
+      `).join("");
+    }
+    function renderGallery(){
+      document.getElementById("galleryGrid").innerHTML=GALLERY.map(g=>`
+        <figure><img loading="lazy" src="${g.image}" alt="Memory photo"><figcaption>${escapeHTML(g.caption)}</figcaption></figure>
+      `).join("");
+    }
+    function renderLetters(){
+      document.getElementById("lettersGrid").innerHTML=LETTERS.map((l,i)=>`
+        <button class="letter" onclick="openLetter(${i})"><div class="icon">💌</div><h3>${escapeHTML(l.title)}</h3><p>${escapeHTML(l.preview)}</p></button>
+      `).join("")+`
+        <button class="letter" onclick="surprise()"><div class="icon">🎁</div><h3>مفاجأة صغيرة</h3><p>اضغطي وشوفي رسالة ليكي</p></button>
+      `;
+    }
+    function openLetter(i){
+      document.getElementById("modalTitle").textContent=LETTERS[i].title;
+      document.getElementById("modalText").textContent=LETTERS[i].body;
+      document.getElementById("letterModal").classList.remove("hidden");
+    }
+    function surprise(){
+      document.getElementById("modalTitle").textContent="مفاجأة ليكي ❤️";
+      document.getElementById("modalText").textContent=SURPRISES[Math.floor(Math.random()*SURPRISES.length)];
+      document.getElementById("letterModal").classList.remove("hidden");
+    }
+    function hideModal(){document.getElementById("letterModal").classList.add("hidden")}
+    function closeModal(e){if(e.target.id==="letterModal") hideModal()}
+    function toggleMusic(){
+      const audio=document.getElementById("backgroundMusic");
+      const btn=document.getElementById("musicButton");
+      if(audio.paused){
+        audio.play().then(()=>btn.textContent="❚❚ إيقاف الموسيقى").catch(()=>btn.textContent="تعذر تشغيل الرابط");
+      } else {audio.pause();btn.textContent="▶ شغّلي موسيقانا"}
+    }
+    function makeHeart(){
+      const h=document.createElement("div");h.className="floating-heart";h.textContent=Math.random()>.5?"♥":"♡";
+      h.style.left=Math.random()*100+"vw";h.style.fontSize=(14+Math.random()*18)+"px";
+      document.body.appendChild(h);setTimeout(()=>h.remove(),7200);
+    }
+    function escapeHTML(value){
+      return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+  </script>
+</body>
+</html>
